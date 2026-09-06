@@ -235,7 +235,11 @@ _SPC_ cancel	_o_nly this   	_d_elete
   (tab-always-indent 'complete)
   ;; Emacs 30 and newer: Disable Ispell completion function.
   ;; Try `cape-dict' as an alternative.
-  (text-mode-ispell-word-completion nil))
+  (text-mode-ispell-word-completion nil)
+  ;; Auto insert mode -- for automatically inserting text in certain empty files
+  (auto-insert-mode t)
+  (setq auto-insert-alist '((org-mode . "~/.emacs.d/auto-insert-directory/org_mode_auto.txt")))
+  )
 
 ;; language server (lsp-mode)
 (use-package lsp-mode
