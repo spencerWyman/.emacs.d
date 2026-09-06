@@ -174,7 +174,7 @@ _SPC_ cancel	_o_nly this   	_d_elete
   
 
 (use-package org
-  :bind ("C-o" . org-insert-heading-above)
+  :bind (:map org-mode-map ("C-o" . org-insert-heading-above))
   :hook (org-mode . org-indent-mode))
 
 
