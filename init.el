@@ -1,4 +1,4 @@
-;; package management setup
+;; package management setup  -*- lexical-binding: t; -*-
 (require 'package)
 (setq package-archives '(("melpa" . "https://melpa.org/packages/")
 			 ("org" . "https://orgmode.org/elpa/")
