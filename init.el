@@ -181,7 +181,25 @@ _SPC_ cancel	_o_nly this   	_d_elete
   :bind (:map org-mode-map ("C-o" . org-insert-heading-above))
   :hook (org-mode . org-indent-mode))
 
+;; rss feed
+(use-package elfeed
+  :init
+  (setq elfeed-feeds
+	'(("http://feeds.bbci.co.uk/news/world/rss.xml" news) ;; bbc
+	  ("https://feeds.npr.org/1001/rss.xml" news) ;; npr
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAwk" youtube math) ;; 3b1b
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCiNLr9wX35KksK77mrQgxiw" youtube math) ;; 2swap
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCeZLO2VgbZHeDcongKzzfOw" youtube music) ;; 8bit
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCtscFf8VayggrDYjOwDke_Q" youtube physics) ;; angela
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCaN8DZdc8EHo5y1LsQWMiig" youtube art critique) ;; big joel
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCUNtD-UN-fQHHteLHK9HgvQ" youtube STS) ;; Fatima
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ" youtube critique) ;; Folding Ideas
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCJQEEltSpi8LXqMH8uTrCQQ" youtube dnd) ;; MysticArts
+	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCH_7doiCkWeq0v3ycWE5lDw" youtube games) ;; Any Austin
+	  ("https://mcyoung.xyz/feed.xml" compilers) ;; mcyoung
+	  ))) 
 
+;; ;; format for youtube rss feed ("https://www.youtube.com/feeds/videos.xml?channel_id=" youtube)
 
 ;; magit
 (use-package magit)
