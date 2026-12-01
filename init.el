@@ -6,7 +6,11 @@
 (package-initialize)
 (unless package-archive-contents
   (package-refresh-contents))
- 
+
+;; ;;  Added after magit cache bug encountered
+(setq package-install-upgrade-built-in t) ;; package-install considers builtins for upgrade as well. 
+(setq load-prefer-newer t) ;; prefer newer .el files over older .elc/.eln files if timestamps are mismatched.
+
 (require 'use-package)
 (setq use-package-always-ensure t)
 
