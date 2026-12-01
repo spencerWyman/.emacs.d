@@ -242,6 +242,7 @@ _SPC_ cancel	_o_nly this   	_d_elete
   :init
   (setq org-agenda-files '("~/Dropbox/notes/journal" "~/Dropbox/notes" "~/Dropbox/notes/projects"))
   (setq org-babel-load-languages '((emacs-lisp . t)
+				   (shell . t)
 				   (python . t)))
   (setq org-babel-python-command "/usr/bin/python3")
   :custom
@@ -270,7 +271,8 @@ _SPC_ cancel	_o_nly this   	_d_elete
 (use-package lsp-mode
   :commands (lsp lsp-deferred)
   :hook ((c-mode . lsp-deferred)
-	 (c++-mode . lsp-deferred))
+	 (c++-mode . lsp-deferred)
+	 (rust-mode . lsp-deferred))
   :init
   (setq lsp-keymap-prefix "C-c l")
   :config
@@ -298,6 +300,28 @@ _SPC_ cancel	_o_nly this   	_d_elete
   :hook (python-mode . (lambda ()
                           (require 'lsp-pyright)
                           (lsp-deferred))))
+
+;; ;; rust
+(use-package rust-mode
+  :hook (rust-mode . lsp-deferred))
+
+;; ;; ;; set lsp rust mode settings
+(with-eval-after-load 'lsp-mode
+  (setq lsp-rust-analyzer-server-command '("rust-analyzer"))
+  (setq lsp-rust-analyzer-server-display-inlay-hints t)
+  (setq lsp-rust-analyzer-display-chaining-hints t)
+  (setq lsp-rust-analyzer-display-parameter-hints t)
+  (setq lsp-rust-analyzer-cargo-watch-command "clippy"))
+
+
+;; ;; ;; add rust to path 
+(add-to-list 'exec-path (expand-file-name "~/.cargo/bin"))
+(setenv "PATH" (concat (expand-file-name "~/.cargo/bin") ":" (getenv "PATH")))
+
+;; ;; ;; cargo (rust package manager)
+(use-package cargo
+  :hook (rust-mode . cargo-minor-mode))
+
 
 ;; ;; SageMath
 (use-package sage-shell-mode
@@ -334,10 +358,10 @@ _SPC_ cancel	_o_nly this   	_d_elete
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
-   '(ace-window company corfu dap-cpptools dap-mode doom-modeline
-		doom-themes golden-ratio hydra lsp-mode lsp-pyright
-		lsp-ui magit marginalia orderless rainbow-delimiters sage-shell-mode
-		vertico)))
+   '(ace-window cargo company corfu dap-cpptools dap-mode doom-modeline
+		doom-themes elfeed golden-ratio gptel hydra lsp-mode
+		lsp-pyright lsp-ui magit marginalia orderless
+		rainbow-delimiters rust-mode sage-shell-mode vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
