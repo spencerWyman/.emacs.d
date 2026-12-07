@@ -185,7 +185,7 @@ _SPC_ cancel	_o_nly this   	_d_elete
 (use-package elfeed
   :init
   (setq elfeed-feeds
-	'(("http://feeds.bbci.co.uk/news/world/rss.xml" news) ;; bbc
+	'(
 	  ("https://feeds.npr.org/1001/rss.xml" news) ;; npr
 	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAwk" youtube math) ;; 3b1b
 	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCiNLr9wX35KksK77mrQgxiw" youtube math) ;; 2swap
@@ -197,7 +197,7 @@ _SPC_ cancel	_o_nly this   	_d_elete
 	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCJQEEltSpi8LXqMH8uTrCQQ" youtube dnd) ;; MysticArts
 	  ("https://www.youtube.com/feeds/videos.xml?channel_id=UCH_7doiCkWeq0v3ycWE5lDw" youtube games) ;; Any Austin
 	  ("https://mcyoung.xyz/feed.xml" compilers) ;; mcyoung
-	  ))) 
+	  )))
 
 ;; ;; format for youtube rss feed ("https://www.youtube.com/feeds/videos.xml?channel_id=" youtube)
 
